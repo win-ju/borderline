@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borderline</title>
+<meta name="description" content="Buy merch from Brussels' cultural scene.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M4 0h4v8H4z'/%3E%3Cpath fill='%23ff1478' d='M0 0h4v8H0z'/%3E%3Cpath d='M3.5 0h1v8h-1z'/%3E%3C/svg%3E">
+<style>
+  body{margin:0;background:linear-gradient(90deg,#ff1478 26.7%,#fff 26.7%)}
+  main{position:relative;overflow:hidden}
+  h1{margin:0}
+  img,canvas{display:block;width:100%;height:auto}
+  canvas{position:absolute;inset:0;height:100%;pointer-events:none}
+  /* the lamp of the photocopier passes once */
+  main::after{content:"";position:absolute;left:0;right:0;top:0;height:16vh;transform:translateY(-100%);background:linear-gradient(transparent,#fff 45%,#fff 55%,transparent);opacity:.85;animation:lamp 1.5s .2s ease-in-out 1 both;pointer-events:none}
+  @keyframes lamp{to{transform:translateY(130vh)}}
+  @media (min-aspect-ratio:1/1){body{background:linear-gradient(#fff 50%,#ff1478 50%)}}
+  @media (prefers-reduced-motion:reduce){main::after{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1><picture><source media="(min-aspect-ratio:1/1)" srcset="large.webp"><img id="fond" src="tel.webp" alt="Borderline"></picture></h1>
+  <canvas id="scan" aria-hidden="true"></canvas>
+</main>
+<script>
+// the copy slips where the finger passes, like paper pulled while it is being scanned
+(()=>{const im=document.getElementById('fond'),cv=document.getElementById('scan'),g=cv.getContext('webgl');
+if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches){cv.remove();return}
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},P=g.createProgram();
+g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+g.attachShader(P,sh(g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D T;uniform vec2 p,v;uniform float n,c;void main(){float r=floor(u.y*n),d=r/n-p.y,k=exp(-d*d*c)*(.55+.9*fract(sin(r*12.9898)*43758.5453));gl_FragColor=texture2D(T,clamp(u-vec2(v.x*k,v.y*k*.6),0.,1.));}'));
+g.bindAttribLocation(P,0,'a');g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=n=>g.getUniformLocation(P,n);let p=[.5,.5],q=[.5,.5],v=[0,0],on=false,first=true;
+g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const [k,x] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,x);
+const size=()=>{const w=Math.min(im.naturalWidth,cv.clientWidth*Math.min(devicePixelRatio,3));cv.width=w;cv.height=w*im.naturalHeight/im.naturalWidth;g.viewport(0,0,cv.width,cv.height);const h=cv.clientHeight;g.uniform1f(U('n'),h/5);g.uniform1f(U('c'),(h/80)**2)};
+const load=()=>{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);size();go()};
+const draw=()=>{for(const i of [0,1]){v[i]=Math.max(-.22,Math.min(.22,v[i]*.93+(q[i]-p[i])*.16));p[i]+=(q[i]-p[i])*.25}
+  g.uniform2f(U('p'),p[0],p[1]);g.uniform2f(U('v'),v[0]+v[1]*.8,v[1]);g.drawArrays(g.TRIANGLES,0,3);
+  if(Math.hypot(v[0],v[1])>.0004)requestAnimationFrame(draw);else on=false};
+const go=()=>{if(!on){on=true;requestAnimationFrame(draw)}};
+addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();q=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];if(first){p=[...q];first=false}go()},{passive:true});
+addEventListener('resize',()=>{size();go()});im.addEventListener('load',load);if(im.complete&&im.naturalWidth)load()})();
+</script>
+</body>
+</html>
