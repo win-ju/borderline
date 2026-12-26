@@ -21,17 +21,19 @@
   button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
   #quoi{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:76px;transition:transform .15s steps(3)}
   #quoi:hover{transform:translateX(-7px) skewX(-8deg)}
-  dialog{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:7px solid #0a0a0a;padding:0;width:min(88vw,460px);height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;background:#ff1478 url(rose.webp) 0 0/420px;color:#0a0a0a;font:19px/1.32 Chango,"Arial Black",sans-serif}
+  dialog{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:7px solid #0a0a0a;padding:0;width:min(88vw,460px);height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#ff1478 url(rose.webp) 0 0/420px;color:#0a0a0a;font:19px/1.32 Chango,"Arial Black",sans-serif}
   dialog[open]{display:flex;flex-direction:column;animation:in .42s cubic-bezier(.2,.9,.3,1)}
   dialog.out{animation:out .22s ease-in both}
   dialog::backdrop{background:none}
   @keyframes in{0%{transform:translateX(100%)}55%{transform:translateX(4%) skewY(-1.2deg)}70%{transform:translateX(0) skewY(.5deg)}}
   @keyframes out{to{transform:translateX(102%)}}
-  .mots{padding:22px 24px 26px;-webkit-mask:url(grain.webp) 0 0/300px;mask:url(grain.webp) 0 0/300px}
+  .mots{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 24px 26px;-webkit-mask:url(grain.webp) 0 0/300px;mask:url(grain.webp) 0 0/300px}
   .mots p{margin:0 0 .75em}.mots p:last-child{margin:0}
+  .mots .cri{font-size:1.3em;line-height:1.12;padding-right:26px}
+  .mots .diy{width:min(250px,86%);margin:-6px auto 8px}
   .mots [lang=en]{font-size:.84em}
   #ferme{position:sticky;top:0;align-self:flex-end;flex:none;width:56px;height:56px;margin-bottom:-34px;font-size:38px;line-height:1;z-index:1}
-  dialog a{display:block;margin-top:auto}
+  dialog a{display:block;flex:none}
   @media (max-width:600px){dialog a{border-top:4px solid #0a0a0a}dialog a img{max-height:22dvh;object-fit:cover;object-position:50% 100%}.mots{padding-bottom:18px}}
   dialog a{overflow:hidden}dialog a:hover img{transform:scale(1.03)}
   :focus-visible{outline:4px solid #0a0a0a;outline-offset:-4px}
@@ -48,13 +50,16 @@
 <button id="quoi" type="button" aria-haspopup="dialog" aria-label="C'est quoi Borderline ?"><img src="quoi.webp" alt="" width="240" height="300"></button>
 <dialog id="feuille" lang="fr" aria-label="C'est quoi Borderline ?">
   <button id="ferme" type="button" aria-label="Fermer">×</button>
-  <div class="mots">
-    <p>Borderline montre le merch de la scène bruxelloise : les groupes, les théâtres, les fêtes, les collectifs et tout ce qui déborderline.</p>
-    <p>Bientôt tu réserves ici, tu récupères en main propre et l'argent va directement à celleux qui ont tout fabriqué. Borderline prend zéro.</p>
-    <p>Tu fais du merch ? Viens.</p>
-    <p lang="en">Bands, theatres, parties, collectives and whatever deborderlines. Soon you book here, pick up by hand and pay the makers. Borderline takes zero. Sign up.</p>
+  <div class="mots" tabindex="0">
+    <p class="cri">Les meilleurs merchs viennent des groupes qu'on connait pas.</p>
+    <p>Borderline est une vitrine qui rassemble les artistes : les groupes, les théâtres, les fêtes, les collectifs et tout ce qui déborderline.</p>
+    <p>Tu fais du merch ? Envoie tes photos et les détails. C'est très DIY ? Awesome af, c'est tout le charme.</p>
+    <img class="diy" src="diy.webp" alt="DIY certificated" width="720" height="523">
+    <p>Bientôt tu réserves ici, tu récupères en main propre et tu paies directement celleux qui ont tout fabriqué. Borderline prend zéro.</p>
+    <p>Bruxelles d'abord, la Belgique ensuite et puis l'Europe.</p>
+    <p lang="en">The best merch comes from bands nobody knows. Borderline is a window for artists. Soon you book here, pick up by hand and pay the makers. Brussels first, then Belgium, then Europe. You make merch? Send photos and details. Very DIY? That's awesome af.</p>
   </div>
-  <a href="mailto:winju.contact@gmail.com?subject=Borderline%2C%20je%20m%27inscris&amp;body=Qui%20vous%20%C3%AAtes%20%3A%0D%0ANotre%20merch%20%3A%0D%0AUn%20lien%20pour%20nous%20voir%20%3A%0D%0A"><img src="inscrire.webp" alt="S'inscrire" width="1260" height="760"></a>
+  <a href="mailto:winju.contact@gmail.com?subject=Borderline%2C%20je%20m%27inscris&amp;body=Salut%20Borderline%20%21%0D%0A%0D%0AMes%20photos%20de%20merch%20sont%20en%20pi%C3%A8ce%20jointe%20%28devant%20et%20dos%2C%20une%20par%20objet%20c%27est%20d%C3%A9j%C3%A0%20bien%29.%0D%0A%0D%0AQui%20on%20est%20%3A%0D%0A%0D%0ALe%20merch%20%28quoi%2C%20prix%2C%20tailles%2C%20mati%C3%A8re%2C%20combien%20il%20en%20reste%29%20%3A%0D%0A%0D%0AC%27est%20DIY%20%3F%20Awesome%20af%2C%20raconte%20comment%20c%27est%20fait%20%3A%0D%0A%0D%0AO%C3%B9%20et%20quand%20on%20peut%20venir%20le%20chercher%20%C3%A0%20Bruxelles%20%3A%0D%0A%0D%0AMail%20pour%20les%20r%C3%A9servations%20%3A%0D%0A%0D%0ANotre%20site%2C%20Bandcamp%20ou%20Insta%20%3A%0D%0A"><img src="inscrire.webp" alt="S'inscrire" width="1260" height="760"></a>
 </dialog>
 <script>
 // the copy slips where the finger passes, like paper pulled while it is being scanned
