@@ -16,6 +16,26 @@
   main::after{content:"";position:absolute;left:0;right:0;top:0;height:16vh;transform:translateY(-100%);background:linear-gradient(transparent,#fff 45%,#fff 55%,transparent);opacity:.85;animation:lamp 1.5s .2s ease-in-out 1 both;pointer-events:none}
   @keyframes lamp{to{transform:translateY(130vh)}}
   @media (min-aspect-ratio:1/1){body{background:#ff1478}}
+  /* the side sheet */
+  @font-face{font-family:Chango;src:url(chango.woff2) format("woff2");font-display:swap}
+  button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #quoi{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:76px;transition:transform .15s steps(3)}
+  #quoi:hover{transform:translateX(-7px) skewX(-8deg)}
+  dialog{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:7px solid #0a0a0a;padding:0;width:min(88vw,460px);height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;background:#ff1478 url(rose.webp) 0 0/420px;color:#0a0a0a;font:19px/1.32 Chango,"Arial Black",sans-serif}
+  dialog[open]{display:flex;flex-direction:column;animation:in .42s cubic-bezier(.2,.9,.3,1)}
+  dialog.out{animation:out .22s ease-in both}
+  dialog::backdrop{background:none}
+  @keyframes in{0%{transform:translateX(100%)}55%{transform:translateX(4%) skewY(-1.2deg)}70%{transform:translateX(0) skewY(.5deg)}}
+  @keyframes out{to{transform:translateX(102%)}}
+  .mots{padding:22px 24px 26px;-webkit-mask:url(grain.webp) 0 0/300px;mask:url(grain.webp) 0 0/300px}
+  .mots p{margin:0 0 .75em}.mots p:last-child{margin:0}
+  .mots [lang=en]{font-size:.84em}
+  #ferme{position:sticky;top:0;align-self:flex-end;flex:none;width:56px;height:56px;margin-bottom:-34px;font-size:38px;line-height:1;z-index:1}
+  dialog a{display:block;margin-top:auto}
+  dialog a:hover img{transform:translateX(-5px)}
+  :focus-visible{outline:4px solid #0a0a0a;outline-offset:-4px}
+  @media (min-aspect-ratio:1/1){#quoi{bottom:auto;top:12px;right:14px;width:92px}}
+  @media (prefers-reduced-motion:reduce){dialog[open],dialog.out{animation:none}}
   @media (prefers-reduced-motion:reduce){main::after{display:none}}
 </style>
 </head>
@@ -24,6 +44,17 @@
   <h1><picture><source media="(min-aspect-ratio:1/1)" srcset="large.webp"><img id="fond" src="tel.webp" alt="Borderline"></picture></h1>
   <canvas id="scan" aria-hidden="true"></canvas>
 </main>
+<button id="quoi" type="button" aria-haspopup="dialog" aria-label="C'est quoi Borderline ?"><img src="quoi.webp" alt="" width="240" height="300"></button>
+<dialog id="feuille" lang="fr" aria-label="C'est quoi Borderline ?">
+  <button id="ferme" type="button" aria-label="Fermer">×</button>
+  <div class="mots">
+    <p>Borderline montre le merch de la scène bruxelloise : les groupes, les théâtres, les fêtes et les collectifs.</p>
+    <p>Bientôt tu réserves ici, tu récupères en main propre et l'argent va directement à celleux qui ont tout fabriqué. Borderline prend zéro.</p>
+    <p>Tu fais du merch ? Viens.</p>
+    <p lang="en">Merch from the Brussels scene. Soon you book it here, pick it up by hand and pay the people who made it. Borderline takes zero. You make merch? Sign up.</p>
+  </div>
+  <a href="mailto:winju.contact@gmail.com?subject=Borderline%2C%20je%20m%27inscris&amp;body=Nom%20du%20groupe%2C%20th%C3%A9%C3%A2tre%2C%20f%C3%AAte%20ou%20collectif%20%3A%0D%0ANotre%20merch%20%3A%0D%0AUn%20lien%20pour%20nous%20voir%20%3A%0D%0A"><img src="inscrire.webp" alt="S'inscrire" width="1260" height="760"></a>
+</dialog>
 <script>
 // the copy slips where the finger passes, like paper pulled while it is being scanned
 (()=>{const im=document.getElementById('fond'),cv=document.getElementById('scan'),g=cv.getContext('webgl');
@@ -42,6 +73,10 @@ const draw=()=>{for(const i of [0,1]){v[i]=Math.max(-.22,Math.min(.22,v[i]*.93+(
 const go=()=>{if(!on){on=true;requestAnimationFrame(draw)}};
 addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();q=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];if(first){p=[...q];first=false}go()},{passive:true});
 addEventListener('resize',()=>{size();go()});im.addEventListener('load',load);if(im.complete&&im.naturalWidth)load()})();
+// the sheet comes in from the side
+(()=>{const f=document.getElementById('feuille'),o=()=>{f.classList.add('out');setTimeout(()=>{f.close();f.classList.remove('out')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220)};
+document.getElementById('quoi').onclick=()=>f.showModal();document.getElementById('ferme').onclick=o;
+f.addEventListener('click',e=>{if(e.target===f&&e.clientX<f.getBoundingClientRect().left)o()});f.addEventListener('cancel',e=>{e.preventDefault();o()})})();
 </script>
 </body>
 </html>
